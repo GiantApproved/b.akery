@@ -1,0 +1,30 @@
+name: traffic snapshot
+# GitHub traffic stats evaporate after 14 days. The exposure floor
+# (instruments/exposure-floor.md, N=250 unique cloners) is unmeasurable
+# without a durable record, so this snapshots the traffic API into the
+# repo daily. Anonymous counts only - GitHub exposes no identities.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Snapshot clones and views
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p traffic
+          DAY=$(date -u +%Y-%m-%d)
+          gh api "repos/${GITHUB_REPOSITORY}/traffic/clones" > "traffic/clones-${DAY}.json"
+          gh api "repos/${GITHUB_REPOSITORY}/traffic/views" > "traffic/views-${DAY}.json"
+          git config user.name "traffic-snapshot"
+          git config user.email "actions@users.noreply.github.com"
+          git add traffic/ && git diff --cached --quiet || git commit -m "traffic snapshot ${DAY}"
+          git push
