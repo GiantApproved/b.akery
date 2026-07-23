@@ -103,3 +103,12 @@ Live instance of [templates/correction-ledger.md](templates/correction-ledger.md
 - **Gate:** procedural — the boundary is a required section of the kit README and a required line in the installer's owner-facing report; the standing pre-publish skim (L-010) now hunts for its absence on any new surface.
 - **Fix:** "What this is not" section added to the kit README; the installer's report step now delivers the boundary to the owner in plain language; the public front door carries the boundary sentence.
 
+## L-012 — A claim sentence contradicted the boundary its own surface carried
+
+- **Date:** 2026-07-23
+- **Found by:** the third external hostile teardown, reviewing the public front door and repository together
+- **Failure:** the problem statement on the kit's two most public surfaces said the owner "can't review it, and you shouldn't have to" — an absolutist sentence sharing a page with the assurance boundary that tells high-risk owners to bring professional review. Each sentence was true alone; together they contradict, and the absolutist one is the quote a hostile reader lifts first. L-011 added the boundary; nothing re-read the claims already shipped against it.
+- **Standing rule:** claims and the boundary are audited together. Before a surface ships, every claim sentence on it is read against "What this is not," and a claim that promises more than the boundary permits fails the release — the ship-check card carries the step. → Contract R5, strengthened.
+- **Gate:** procedural — ship-check card step 5; the standing pre-publish skim (L-010) hunts the same class on new surfaces. Not mechanized: a contradiction between two true sentences is a reading judgment, not a pattern match.
+- **Fix:** the problem statement rewritten on both surfaces — the claim is now evidence the owner can judge without reading every line, which the boundary supports instead of fighting.
+

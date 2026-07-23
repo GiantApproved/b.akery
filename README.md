@@ -8,7 +8,7 @@ Plain-language contracts, a correction ledger, and release gates you can run: ho
 
 ## The problem
 
-AI writes the code. You can't review it, and you shouldn't have to. What you can do is judge evidence, if the system is built to produce evidence you can judge. b.akery is that system. You bring intent and judgment; the kit supplies everything between: rules the build must honor, a ledger that turns every failure into a permanent rule, numbers that carry receipts, and gates that block unverified work from shipping.
+AI writes the code. You still own the release. What you need is evidence you can judge without reading every line — and a system built to produce it. b.akery is that system. You bring intent and judgment; the kit supplies everything between: rules the build must honor, a ledger that turns every failure into a permanent rule, numbers that carry receipts, and gates that block unverified work from shipping.
 
 The model isn't smarter. Its failure modes are made non-recurring.*
 

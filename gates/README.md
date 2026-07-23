@@ -30,3 +30,11 @@ Plant errors in the real files, not fixtures — a gate that only bites test fix
 On any surface with a **commitment instant** — a field that collects something, a button that triggers an action — every disclosure that qualifies the commitment must render *before* the commitment point, in reading order. A true sentence delivered after the phone number is collected is a failure, not a footnote.
 
 To check by hand today: for each collecting surface, list what a reasonable person would want to know before committing; confirm each item appears earlier in the page's reading order than the input it qualifies. The mechanized version (DOM-order assertion in CI) is tracked in STATUS.md.
+
+## 5. What a green run establishes — and what it cannot
+
+A green run establishes exactly this: every promise currently encoded as a check ran against this release on the canonical shipping path, and none failed.
+
+It cannot establish that the encoding captures what the owner actually meant. It cannot establish that a check has no false negatives — this repository's own placeholder scan misread mention as use on its first clean run ([L-003](../LEDGER.md)). And it says nothing about promise classes no check yet covers.
+
+The distance between the standard at the top of this page and any single green run is exactly what the [correction ledger](../LEDGER.md) records. Every escape becomes a newly encoded promise, so what a green run establishes only grows.
