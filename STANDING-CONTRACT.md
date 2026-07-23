@@ -13,7 +13,7 @@ This is a live instance of [templates/standing-contract.md](templates/standing-c
 
 - R1. **The judge sits one level outside the claim.** No artifact in this kit certifies what its own author needs certified. Self-graded evidence is context, never verdict.
 - R2. **Disclosure-order.** On any surface with a commitment instant (a field that collects, a button that triggers), the qualifying disclosure renders *before* the commitment point. A true claim delivered after the number is collected is a failure.
-- R3. **Status vocabulary in public copy is `shipped / in-progress / private`** — nothing else. Internal epistemic labels never ship to a reader.
+- R3. **Status vocabulary in public copy is `shipped / in-progress / private`, plus the refusal state `not planned`.** Nothing else; internal epistemic labels never ship to a reader. The four terms are defined in STATUS.md's header, and the gate's allowed set matches this rule exactly — an exemption is defined here by role or it does not exist (per L-003's boundary rule). (Amended by L-010.)
 - R4. **No number without provenance.** Any figure in public copy carries a reproducible source per the calculation-provenance format, or it does not ship.
 - R5. **The novelty claim always carries its scope.** "Failure modes made non-recurring" is claimed for the non-engineer-owner seat, in the same sentence, every time.
 - R6. **Escaped failures enter LEDGER.md before the fix lands.** The entry names the failure, the standing rule it mints, and the gate (or "procedural" if not yet mechanized). The same failure class recurring after its rule is a system defect, tracked as such.

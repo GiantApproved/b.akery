@@ -22,7 +22,7 @@ const failures = runCoreChecks(ROOT, {
 // ---- kit-only checks below: this repo's project profile ----
 
 // STATUS.md speaks only receiver vocabulary (contract R3)
-const ALLOWED_STATUS = new Set(["shipped", "in-progress", "private", "not planned", "shipped (protocol)"]);
+const ALLOWED_STATUS = new Set(["shipped", "in-progress", "private", "not planned"]); // exactly contract R3 — no quiet extras (L-010)
 const status = existsSync(join(ROOT, "STATUS.md")) ? readFileSync(join(ROOT, "STATUS.md"), "utf8") : null;
 if (!status) failures.push("STATUS.md: file missing");
 else {

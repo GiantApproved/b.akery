@@ -13,6 +13,15 @@ Live instance of [templates/correction-ledger.md](templates/correction-ledger.md
 - **Gate:** `gates/validate.mjs` §5 — placeholder scan over instance files (verified to bite; see gates/README.md).
 - **Fix:** header patched from the recorded launch timestamp; content untouched; patch disclosed in the artifact.
 
+## L-002 — Invented date in a ratified governing document
+
+- **Date:** 2026-07-21
+- **Found by:** author self-review, seconds after writing
+- **Failure:** an amendment note in a ratified positioning document was stamped "2026-07-22" while the system clock read 2026-07-21 — the date was inferred ("this feels like tomorrow's work") instead of read. In a system whose product is trustworthy records, a wrong date in a governing doc is a provenance failure, not a typo.
+- **Standing rule:** every dated statement in a governing artifact uses the system clock at write time (`date -u`), never an inferred date. → Contract R7.
+- **Gate:** `gates/validate.mjs` rejects ledger dates in the future (verified to bite; see gates/README.md).
+- **Fix:** corrected in place before commit.
+
 ## L-003 — The placeholder gate flagged the ledger entry describing the placeholder bug
 
 - **Date:** 2026-07-21
@@ -74,13 +83,14 @@ Live instance of [templates/correction-ledger.md](templates/correction-ledger.md
 - **Failure:** the chat-native variant of the method shipped with zero enforcement translation. No numbered rules, no session-opening ritual, no planted-error calibration, no refusal anchor, no printed-correction artifact — a "do it" prompt an assistant can quietly soften to "ehhhh." Every mechanism L-004 proved gets shed in transmission was absent, and this time the shedding was done by the kit's own author the moment the medium changed from filesystem to conversation.
 - **Standing rule:** every medium variant ships with its **enforcement translation** named: the medium's external anchor identified (in pure chat: the owner's eye plus the saved brief as the only surviving memory), and each core ritual mapped to a checkable in-medium artifact — numbered rules; open-by-recitation; refusal to work without the brief; corrections printed for pasting before the fix; a setup planted-error the owner must catch. A variant without its enforcement translation is a draft, never a deliverable. → Contract R11, strengthened.
 - **Gate:** procedural — each variant's README carries an "Enforcement translation" section mapping kit mechanism to medium mechanism; absence of the section is the tell.
-- **Fix:** chat-variant prompt rebuilt with the full translation (this commit); variant README documents the mapping and the honest limits of chat as a medium.
+- **Fix:** chat-variant prompt rebuilt with the full translation; the variant and its README live in the method's lab pending their field test, and ship in this kit only after promotion.
 
-## L-002 — Invented date in a ratified governing document
+## L-010 — The pre-publish skim found the kit failing its own rules where the gate can't reach
 
-- **Date:** 2026-07-21
-- **Found by:** author self-review, seconds after writing
-- **Failure:** an amendment note in a ratified positioning document was stamped "2026-07-22" while the system clock read 2026-07-21 — the date was inferred ("this feels like tomorrow's work") instead of read. In a system whose product is trustworthy records, a wrong date in a governing doc is a provenance failure, not a typo.
-- **Standing rule:** every dated statement in a governing artifact uses the system clock at write time (`date -u`), never an inferred date. → Contract R7.
-- **Gate:** `gates/validate.mjs` rejects ledger and contract dates in the future (verified to bite; see gates/README.md).
-- **Fix:** corrected in place before commit.
+- **Date:** 2026-07-23
+- **Found by:** two independent hostile skims (repository and public surface), run as the pre-registered exit criterion before the repository opened; every finding checkable, several proven by planted violations
+- **Failure:** eleven blocker-grade self-violations lived in the gaps between checks: the ledger broke its own "oldest first" ordering; an entry claimed a contract-date check the gate never had; the enforcement matrix recorded a stale core version — the exact drift its own L-005 mechanization would have caught, unbuilt; several shipped check classes had no bite proof, which the kit's own rule defines as unshipped; the status vocabulary was widened by a quiet validator whitelist, the "convenience exemption" L-003 brands a hole; the declared pre-publish editorial gate was about to be shipped through; and the licensing file overstated both the attribution footer's coverage and its check's strength. The pattern: a self-governing system drifts precisely where its instruments don't look, and its own gate can never fully reach its own claims. The skim is not optional polish; it is the judge-outside rule applied to the whole tree.
+- **Standing rule:** the pre-publish hostile skim is a standing release gate, run by fresh eyes with no construction context, and every claim the kit makes about itself must be either gate-checked or bite-proven — a self-descriptive sentence with neither is treated as a defect. Vocabulary exemptions are defined in the contract by role or removed from the validator. The enforcement record's version string is machine-asserted. Append-only records keep their written form; editorial passes cover living prose only. → Contract R3 (amended), R11 (applied to self-claims).
+- **Gate:** core v0.3.1 mechanizes three classes this entry exposed: the enforcement-version assertion, per-entry bite-log field checks, and lineage-required-when-cards-installed — each planted and proven the day it shipped (see BITE-LOG). The skim itself stays procedural: no gate can be its own fresh eyes.
+- **Fix:** all eleven blockers fixed or honestly amended in the same change; six previously unproven check classes bite-tested and recorded; the two public surfaces reconciled with the kit's own status rows. Disclosure: L-002's gate field and L-009's fix reference were amended in place during this pass — permissible only because the repository had not yet had a public release; from the first public release onward, entries are immutable and corrections arrive as new entries or struck-through supersessions, never edits.
+

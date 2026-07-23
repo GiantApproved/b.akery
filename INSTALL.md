@@ -4,7 +4,7 @@ You don't set this kit up. Your AI agent does. Copy the block below, paste it in
 
 **What will happen, stated before you paste it:** your agent will read your project, ask you a handful of plain-language questions about your business, create three files in your project (a standing contract, an empty correction ledger, a looking log), install one small checking script, prove the script works by deliberately failing it once in front of you, and report back in your language. Everything runs on your machine; nothing is sent anywhere.
 
-> **Until this repository is public:** your agent may not be able to fetch the URL below. Clone or download the kit yourself and tell your agent the folder path instead — the prompt handles both.
+> **If your agent cannot reach the repository** (offline, restricted, or fetch-blocked): download the kit yourself and tell your agent the folder path instead — the prompt handles both.
 
 ---
 
@@ -52,10 +52,12 @@ Steps:
 
 A. Read these kit files (from the repo or the local copy):
    templates/ (all of it, including templates/gates/validate.mjs and
-   templates/enforcement.md), gates/core.mjs, gates/README.md,
-   skills/ (the recipe cards) — plus STANDING-CONTRACT.md, LEDGER.md,
-   gates/BITE-LOG.md, and gates/ENFORCEMENT.md at the kit root, the
-   kit's own live instances and your reference for "filled in."
+   templates/enforcement.md), gates/core.mjs, gates/LINEAGE.md (copy
+   it with the cards — projects receive the card manifest with the
+   kit), gates/README.md, skills/ (the recipe cards) — plus
+   STANDING-CONTRACT.md, LEDGER.md, gates/BITE-LOG.md, and
+   gates/ENFORCEMENT.md at the kit root, the kit's own live instances
+   and your reference for "filled in."
    Record where this kit came from (URL or path) and a digest if you
    can compute one — it goes in the enforcement file. If the bundle
    cannot be read, STOP and say so; never reconstruct it from memory.

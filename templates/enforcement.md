@@ -22,3 +22,7 @@ Core gate version: <from gates/core.mjs CORE_VERSION>
 - "Causal" means a planted violation makes that layer's command exit nonzero before anything ships. Running the gate beside the command is not enforcement.
 - A preview is not a release: mechanically-green, owner-only previews may deploy for review; production promotion requires a ship verdict in RENDER-LOG.md naming the exact commit or artifact reviewed.
 - Re-verify every row whenever the project root, package scripts, hosting config, or CI config changes — shipping paths move, and the matrix follows reality, not memory.
+
+---
+
+<sub>Maintained with the **b.akery** method — b.akery.org.</sub>

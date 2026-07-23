@@ -16,7 +16,7 @@ Three rules, no exceptions: never paste a secret into chat. Never commit one to 
 
 ## For engineers
 
-The mechanics, as run in production by this project:
+The mechanics, as run daily in the author's own operating practice:
 
 - The service-account token lives in the OS keychain, not in an env file: `security find-generic-password -s <token-name> -w` (macOS).
 - Retrieval is per-command, inside substitution, so values never persist in shell history or logs:

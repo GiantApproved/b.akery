@@ -26,6 +26,8 @@ That is the whole operating model. The agent does every technical step, then pro
 
 ## What you get
 
+The seven working components, plus the pre-registered instruments they answer to:
+
 | Piece | What it does for you | Where |
 |---|---|---|
 | **Standing contract** | The facts your software must never get wrong, written once, enforced every session | [templates/standing-contract.md](templates/standing-contract.md) |
@@ -41,7 +43,7 @@ That is the whole operating model. The agent does every technical step, then pro
 
 Manual install: copy [templates/](templates/) into your project, fill the contract, wire [gates/validate.mjs](gates/validate.mjs) into deploy (`node gates/validate.mjs`), and write ledger entries before fixes.
 
-This repository runs on itself. It carries its own [standing contract](STANDING-CONTRACT.md) and [correction ledger](LEDGER.md), already non-empty: building the kit produced real failures, and their rules now gate this repo. The gate's first catch was its own author ([L-003](LEDGER.md)). One rule governs every instrument here: the judge sits one level outside the claim. Self-graded evidence is context, never verdict.
+This repository runs on itself. It carries its own [standing contract](STANDING-CONTRACT.md) and [correction ledger](LEDGER.md), already non-empty: building the kit produced real failures, and their rules now gate this repo. The gate's first catch was its own author ([L-003](LEDGER.md)). One rule governs every instrument here: the judge sits one level outside the claim. Self-graded evidence is context, never verdict. Where a rule cites "DR-nnn," it refers to the method's decision records — governance decisions debated and ratified in the method's private lab; the operative content is always restated in the rule that cites it.
 
 Shipped systems built with this method, with receipts, are documented on the [evidence page](https://jamesdnichols.com/b.akery). The standard all of it serves, named by the first foreign session ever to install this kit: **a passing release command proves the promises encoded in the contract.**
 

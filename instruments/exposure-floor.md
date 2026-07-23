@@ -14,6 +14,7 @@ One of this project's open bets is whether it wins adopters on its own, without 
 - At or above the floor, organic results become scorable — including a persistent zero, which then counts.
 - A first case study arriving through the consulting channel *below* the floor says nothing about the organic channel.
 - The number may be amended only by a dated amendment written **before** the data it will judge exists. It is never moved after the fact. A second checkpoint at 1,000 may be added under the same condition.
+- **Measurement method:** the platform reports unique cloners only in rolling 14-day windows, so the count accumulates through dated snapshots (the repository's scheduled traffic workflow), logged in-repo and summed with window overlap discarded. The floor is judged against that logged series, never against memory or a screenshot.
 
 ## Why 250
 

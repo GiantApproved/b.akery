@@ -1,6 +1,6 @@
 # Calculation Provenance — template
 
-Every number you publish is a claim someone can check — a customer, a buyer, a skeptic. This format makes each one carry its own receipt: where the data came from, the exact query or formula that produced it, and what it deliberately leaves out. A number that can't fill this template doesn't ship. That rule once demoted this method's own best-looking statistic, which is precisely why the rule exists.
+Every number you publish is a claim someone can check — a customer, a buyer, a skeptic. This format makes each one carry its own receipt: where the data came from, the exact query or formula that produced it, and what it deliberately leaves out. A number that can't fill this template doesn't ship. That rule once demoted its author's best-looking statistic; the receipts for that story live on the method's [evidence page](https://jamesdnichols.com/b.akery).
 
 **How to use:** create `docs/provenance/` in your project. One file per published figure (or one file per surface, one section per figure). Link the provenance file anywhere the number appears in source, so no one edits the number without meeting its receipt.
 
@@ -26,3 +26,7 @@ Every number you publish is a claim someone can check — a customer, a buyer, a
 - **Simulations are labeled simulations, everywhere they appear.** A counterfactual ("cutting X would have saved Y") is a model, not a measurement.
 - **If a re-verification weakens the number, the published number changes** — the receipt never bends to protect the claim. Demoting your own statistic is the cheapest credibility you will ever buy.
 - **Rounding is a display decision.** The provenance records the unrounded value; surfaces may round, the record never does.
+
+---
+
+<sub>Maintained with the **b.akery** method — b.akery.org.</sub>

@@ -24,3 +24,7 @@ Gates catch what can be mechanized. Your eyes catch the rest: the page that rend
 - **Record the "nothing" entries.** A log that only has catches is a log nobody trusts; the boring entries are what make the interesting ones evidence.
 - **Anything caught here that a gate could have caught becomes a ledger entry.** The log feeds the ledger; the ledger feeds the gates; the gates shrink what the log has to catch. That loop is the system.
 - **A preview is not a release.** A mechanically-green, owner-only preview may exist for review; production promotion requires a `ship` verdict here naming the exact commit or artifact reviewed. "The owner saw some version" is not a verdict on this version.
+
+---
+
+<sub>Maintained with the **b.akery** method — b.akery.org.</sub>

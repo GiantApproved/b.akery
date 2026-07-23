@@ -10,7 +10,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-export const CORE_VERSION = "0.3.0";
+export const CORE_VERSION = "0.3.1";
 
 const DEFAULTS = {
   contractFile: "STANDING-CONTRACT.md",
@@ -106,11 +106,14 @@ export function runCoreChecks(root, config = {}) {
   // ---- bite log: proof the gates have failed on purpose (R11, minted by L-004) ----
   const biteLog = read(cfg.biteLogFile);
   if (biteLog) {
-    const bites = [...biteLog.matchAll(/^## \d{4}-\d{2}-\d{2} — .+$/gm)];
+    const bites = [...biteLog.matchAll(/^## (\d{4}-\d{2}-\d{2}) — (.+)$/gm)];
     if (bites.length === 0) fail(`${cfg.biteLogFile}: no dated bite entries — a gate that has never failed is a decoration`);
-    for (const f of ["Planted", "Command", "Observed", "Restored"]) {
-      if (!new RegExp(`^- \\*\\*${f}:\\*\\* ?\\S`, "m").test(biteLog)) fail(`${cfg.biteLogFile}: entries missing '${f}' field`);
-    }
+    bites.forEach((m, i) => {
+      const body = biteLog.slice(m.index, bites[i + 1]?.index ?? biteLog.length);
+      for (const f of ["Planted", "Command", "Observed", "Restored"]) {
+        if (!new RegExp(`^- \\*\\*${f}:\\*\\* ?\\S`, "m").test(body)) fail(`${cfg.biteLogFile} "${m[2]}": missing '${f}' field (per-entry, L-010)`);
+      }
+    });
   }
 
   // ---- rulings: frozen entry format, DR-005 (validated only if the file exists) ----
@@ -139,8 +142,10 @@ export function runCoreChecks(root, config = {}) {
   }
 
   // ---- lineage: every installed card appears in the kit-shipped manifest (DR-005) ----
-  const lineage = read(cfg.lineageFile, false);
+  // Cards installed without the manifest = unanchored identity (L-010): lineage is required when cards exist.
   const cardsPath = join(root, cfg.cardsDir);
+  const cardsInstalled = existsSync(cardsPath) && readdirSync(cardsPath, { withFileTypes: true }).some((e) => e.isDirectory());
+  const lineage = read(cfg.lineageFile, !cardsInstalled ? false : true);
   if (lineage && existsSync(cardsPath)) {
     const current = new Set(
       (lineage.match(/## Current cards\n([\s\S]*?)(\n## |$)/)?.[1] ?? "")
@@ -158,6 +163,9 @@ export function runCoreChecks(root, config = {}) {
   if (enforcement) {
     const state = enforcement.match(/^state:\s*(\S+)/m)?.[1];
     if (!state) fail(`${cfg.enforcementFile}: missing 'state:' line (enforced | temporary-manual)`);
+    // Enforcement records its own gate's version; drift here is the exact staleness L-005 predicted (L-010).
+    const declared = enforcement.match(/Core gate version:\s*(\d+(?:\.\d+)*)/)?.[1];
+    if (declared && declared !== CORE_VERSION) fail(`${cfg.enforcementFile}: declares core gate version ${declared} but the core is ${CORE_VERSION} — the enforcement record is stale (L-010)`);
     if (state === "temporary-manual") {
       const found = cfg.shippingPathHints.filter((hint) => existsSync(join(root, hint)));
       if (found.length) fail(`${cfg.enforcementFile}: state is temporary-manual but shipping paths exist (${found.join(", ")}) — manual mode expired; wire the gate into the canonical command (L-004)`);

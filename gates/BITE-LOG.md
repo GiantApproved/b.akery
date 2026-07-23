@@ -68,3 +68,17 @@ Entry format: `## YYYY-MM-DD — <gate class>` with **Planted**, **Command**, **
 - **Command:** `node gates/validate.mjs`
 - **Observed:** exit 1; "card not in the lineage manifest — unregistered kit change or unnamed local invention"
 - **Restored:** directory removed; clean run green
+
+## 2026-07-23 — Six classes previously unproven (L-010): contract structure, cross-references, duplicate ids, required files, STATUS vocabulary, instruments
+
+- **Planted:** in sequence against the live files, restoring between each: the `## Rules` header renamed; a phantom `Contract R99` reference appended to the ledger; a duplicate `L-001` entry appended; STANDING-CONTRACT.md moved aside; a `maybe` status row appended; an instrument file moved aside
+- **Command:** `node gates/validate.mjs`
+- **Observed:** exit 1 on every plant, each with its own named failure — missing Rules section, phantom reference named, duplicate id named, file missing, "status 'maybe' is not receiver vocabulary", instrument file missing
+- **Restored:** each plant reverted from backup; clean run green after every restoration
+
+## 2026-07-23 — Three new classes in core v0.3.1 (L-010): enforcement-version assertion, per-entry bite-log fields, lineage-required-with-cards
+
+- **Planted:** the enforcement matrix's version string set to 0.2.0 against a 0.3.1 core; a `Restored` field deleted from a single bite entry; LINEAGE.md moved aside while cards were installed
+- **Command:** `node gates/validate.mjs`
+- **Observed:** exit 1 on each, with the entry or file named. Bonus catch: the version assertion's first clean run failed on its own author's regex, which greedily captured the sentence's trailing period and declared "0.3.1." unequal to "0.3.1" — the check's first catch was itself, in the L-003 tradition; regex corrected and re-proven
+- **Restored:** all reverted; final clean run green at core v0.3.1
