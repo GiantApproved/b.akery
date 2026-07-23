@@ -47,6 +47,10 @@ This repository runs on itself. It carries its own [standing contract](STANDING-
 
 Shipped systems built with this method, with receipts, are documented on the [evidence page](https://jamesdnichols.com/b.akery). The standard all of it serves, named by the first foreign session ever to install this kit: **a passing release command proves the promises encoded in the contract.**
 
+## What this is not
+
+These gates improve build consistency and make caught failures permanently non-recurring. They are not a software-assurance system: nothing here replaces security review, authorization design, input validation, dependency auditing, backup and recovery planning, or professional engineering oversight for high-risk systems — disciplines that frameworks like NIST's SSDF and OWASP's ASVS treat as their own full practices. Best fit: websites, internal tools, workflow automation, and prototypes. If your software moves money, holds sensitive data, or can hurt someone when it fails, the kit's discipline helps and does not suffice — bring a professional review. Narrow claims are the point of this kit; this is ours.
+
 ## The honesty section
 
 This method has one longitudinal case study: its author. That is n=1, claimed as n=1. The [retirement rule](instruments/retirement-rule.md) was written before any second case exists. It defines what would let this project claim more, and puts that evidence under the subject's control, not the author's.

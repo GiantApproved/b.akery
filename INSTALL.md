@@ -116,7 +116,11 @@ E. Prove the gate the same day it ships (kit protocol, gates/README):
    install is definitionally incomplete while the bite log is empty.
 
 F. Report to the user in their language: one short paragraph on what now
-   exists and what it does for them, then exactly three habits —
+   exists and what it does for them, including the boundary, stated
+   plainly: these checks keep the build consistent and stop caught
+   mistakes from returning; they do not replace security review or
+   professional oversight if this project handles money, sensitive
+   data, or safety. Then exactly three habits —
    (1) each session, tell your agent to read STANDING-CONTRACT.md first;
    (2) when something wrong reaches you, the ledger entry is written
        before the fix;
