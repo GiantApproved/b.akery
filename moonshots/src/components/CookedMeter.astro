@@ -1,0 +1,101 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { industries, type Doneness } from "../data/mockData";
+
+const donenessColor: Record<Doneness, string> = {
+  Raw: "text-mute",
+  Rare: "text-rose",
+  "Medium Rare": "text-amber",
+  Medium: "text-amber",
+  Crispy: "text-neon",
+  "Well Done": "text-cyber",
+};
+
+const strokeColor: Record<Doneness, string> = {
+  Raw: "#94a3b8",
+  Rare: "#fb7185",
+  "Medium Rare": "#fbbf24",
+  Medium: "#fbbf24",
+  Crispy: "#22d3ee",
+  "Well Done": "#c084fc",
+};
+
+const radius = 36;
+const circumference = 2 * Math.PI * radius;
+---
+
+<section id="cooked" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+  <SectionHeading
+    eyebrow="Obsolescence deck"
+    title="The cooked-o-meter"
+    lede="Industries the panel treats as already in the oven. Doneness is a panel-justified score in this seed book — a heat map of enthusiasm, not a labor-statistics release."
+  />
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+    {
+      industries.map((industry) => {
+        const offset = circumference - (industry.cooked / 100) * circumference;
+        const color = strokeColor[industry.doneness];
+        return (
+          <article
+            class="group rounded-xl border border-panel-edge bg-panel/80 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyber/45 hover:shadow-[0_0_28px_rgba(192,132,252,0.12)]"
+          >
+            <div class="flex items-start gap-4">
+              <div class="relative shrink-0">
+                <svg
+                  width="96"
+                  height="96"
+                  viewBox="0 0 96 96"
+                  class="-rotate-90"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="48"
+                    cy="48"
+                    r={radius}
+                    fill="none"
+                    stroke="#1c2740"
+                    stroke-width="8"
+                  />
+                  <circle
+                    cx="48"
+                    cy="48"
+                    r={radius}
+                    fill="none"
+                    stroke={color}
+                    stroke-width="8"
+                    stroke-linecap="round"
+                    stroke-dasharray={circumference}
+                    stroke-dashoffset={offset}
+                    class="transition-all duration-700"
+                    style={`filter: drop-shadow(0 0 6px ${color}88)`}
+                  />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="font-display text-lg font-semibold tabular-nums text-ink">
+                    {industry.cooked}%
+                  </span>
+                </div>
+              </div>
+
+              <div class="min-w-0 pt-1">
+                <h3 class="font-display text-base font-semibold leading-snug tracking-wide text-ink">
+                  {industry.name}
+                </h3>
+                <p
+                  class={`mt-2 font-mono text-[11px] uppercase tracking-[0.2em] ${donenessColor[industry.doneness]}`}
+                >
+                  {industry.doneness}
+                </p>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm leading-relaxed text-mute">
+              {industry.justification}
+            </p>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

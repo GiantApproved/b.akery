@@ -1,0 +1,27 @@
+---
+import { statusCopy, type PredictionStatus } from "../data/mockData";
+
+interface Props {
+  status: PredictionStatus;
+}
+
+const { status } = Astro.props;
+const copy = statusCopy[status];
+
+const styles: Record<PredictionStatus, string> = {
+  active:
+    "border-neon/40 bg-neon/10 text-neon shadow-[0_0_12px_rgba(34,211,238,0.15)]",
+  triggered:
+    "border-mint/40 bg-mint/10 text-mint shadow-[0_0_12px_rgba(52,211,153,0.15)]",
+  cooked:
+    "border-amber/40 bg-amber/10 text-amber shadow-[0_0_12px_rgba(251,191,36,0.15)]",
+};
+---
+
+<span
+  class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${styles[status]}`}
+  title={copy.hint}
+>
+  <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+  {copy.label}
+</span>

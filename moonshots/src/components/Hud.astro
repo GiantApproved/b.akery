@@ -1,0 +1,57 @@
+---
+import MemeTicker from "./MemeTicker";
+import { hudMetrics, memeTape, tapeHitRate } from "../data/mockData";
+
+const tape = tapeHitRate();
+---
+
+<header class="relative isolate overflow-hidden border-b border-panel-edge/80 bg-hud/80 backdrop-blur-md">
+  <div class="grid-overlay pointer-events-none absolute inset-0"></div>
+  <div class="scanlines pointer-events-none absolute inset-0 opacity-40"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <p class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-mute">
+        <span class="live-dot h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_8px_#34d399]"></span>
+        Command deck · dark-side default
+      </p>
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-amber/90">
+        Tape-hit rate {tape.pct}% · {tape.hits}/{tape.total} triggered
+      </p>
+    </div>
+
+    <div class="relative hud-frame rounded-xl bg-panel/70 px-5 py-6 sm:px-8 sm:py-8">
+      <span class="hud-corner hud-corner-tl"></span>
+      <span class="hud-corner hud-corner-tr"></span>
+      <span class="hud-corner hud-corner-bl"></span>
+      <span class="hud-corner hud-corner-br"></span>
+
+      <p class="font-mono text-[11px] uppercase tracking-[0.32em] text-cyber">
+        Moonshots universe · lore tracker
+      </p>
+      <h1
+        class="mt-3 max-w-4xl font-display text-3xl font-semibold leading-tight tracking-wide text-ink sm:text-5xl"
+      >
+        The Moonshots Podcast Prediction &amp; Lore Tracker
+      </h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-mute sm:text-base">
+        Fun with the mates. Serious about the bets. A place to watch
+        enthusiastic optimism meet the tape — and to celebrate the
+        interesting years without confusing a riff for a receipt.
+      </p>
+
+      <p
+        class="mt-4 max-w-2xl border-l-2 border-amber/70 pl-3 text-xs leading-relaxed text-mute sm:text-sm"
+      >
+        Seed book, not a measured corpus. The counters below are lore
+        tallies until episode transcripts are counted. Predictions are
+        reconstructions from publicly discussed themes — not official
+        panel filings.
+      </p>
+
+      <div class="mt-8">
+        <MemeTicker client:load metrics={hudMetrics} memes={memeTape} />
+      </div>
+    </div>
+  </div>
+</header>

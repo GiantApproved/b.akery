@@ -1,0 +1,76 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hud from "../components/Hud.astro";
+import Leaderboard from "../components/Leaderboard.astro";
+import CookedMeter from "../components/CookedMeter.astro";
+import Glossary from "../components/Glossary";
+import { glossaryTerms, tapeHitRate } from "../data/mockData";
+
+const tape = tapeHitRate();
+---
+
+<Layout>
+  <Hud />
+
+  <nav
+    class="sticky top-0 z-30 border-b border-panel-edge/70 bg-void/80 backdrop-blur-md"
+    aria-label="Deck sections"
+  >
+    <div
+      class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2 sm:px-6"
+    >
+      {
+        [
+          ["#leaderboard", "Leaderboard"],
+          ["#cooked", "Cooked-o-meter"],
+          ["#glossary", "Glossary"],
+        ].map(([href, label]) => (
+          <a
+            href={href}
+            class="shrink-0 rounded-md px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors duration-300 hover:bg-panel hover:text-neon"
+          >
+            {label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+
+  <main id="main">
+    <Leaderboard />
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <hr class="border-panel-edge/70" />
+    </div>
+
+    <CookedMeter />
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <hr class="border-panel-edge/70" />
+    </div>
+
+    <Glossary client:load terms={glossaryTerms} />
+  </main>
+
+  <footer class="border-t border-panel-edge/80 bg-hud/90">
+    <div class="mx-auto max-w-6xl space-y-4 px-4 py-10 sm:px-6">
+      <p class="font-display text-sm tracking-wide text-ink">
+        Where the tape meets the vibe.
+      </p>
+      <p class="max-w-3xl text-xs leading-relaxed text-mute sm:text-sm">
+        Fan-built command center for <em>Moonshots with Peter Diamandis</em>.
+        Not affiliated with the show. Seed counters and doneness scores are
+        lore tallies, not episode-transcript counts. Predictions are
+        reconstructions. Tape-hit rate is
+        <strong class="font-medium text-ink">{tape.hits}/{tape.total}</strong>
+        triggered in this book. Receipts live in
+        <code class="font-mono text-neon/80">docs/provenance/</code>.
+        This surface tracks jokes and bets; it does not certify markets,
+        science, or safety.
+      </p>
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-mute/80">
+        Last numbered {new Date().toISOString().slice(0, 10)} · static edge build
+      </p>
+    </div>
+  </footer>
+</Layout>
