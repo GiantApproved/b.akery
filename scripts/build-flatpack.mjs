@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = process.argv[2] ?? join(KIT, "dist", "b.akery-kit.md");
-const SKIP = new Set(["dist", "node_modules", ".git"]);
+const SKIP = new Set(["dist", "node_modules", ".git", "moonshots"]);
+// moonshots/ is a standalone app living beside the kit, not kit source.
 
 const files = [];
 (function walk(dir) {
