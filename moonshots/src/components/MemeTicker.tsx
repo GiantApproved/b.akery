@@ -58,7 +58,7 @@ function MetricCell({
         <span aria-hidden="true">{n}</span>
       </p>
       <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-cyber">
-        {metric.unit} · seed
+        {metric.unit} · {metric.basis}
       </p>
     </div>
   );

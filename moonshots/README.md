@@ -44,4 +44,4 @@ All published figures come from [`src/data/mockData.ts`](src/data/mockData.ts). 
 
 ## Contract
 
-This app keeps its own [standing contract](STANDING-CONTRACT.md). Read it at the start of a session that edits the deck.
+Agents: read [RUNBOOK.md](RUNBOOK.md) then [TEAM.md](TEAM.md). Hats, not a human dispatcher. Loop A landed: Dyson HUD is **48** spoken hits in a named six-episode corpus, not a seed.

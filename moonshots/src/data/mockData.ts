@@ -65,6 +65,8 @@ export interface HudMetric {
   label: string;
   value: number;
   unit: string;
+  /** seed = lore constant; count = reproducible method in provenance */
+  basis: "seed" | "count";
   provenance: string;
 }
 
@@ -573,15 +575,17 @@ export const hudMetrics: HudMetric[] = [
   {
     id: "dyson",
     label: "Dyson Swarms Mentioned",
-    value: 42,
-    unit: "lore hits",
-    provenance: "docs/provenance/hud-counters.md",
+    value: 48,
+    unit: "spoken hits",
+    basis: "count",
+    provenance: "docs/provenance/hud-dyson.md",
   },
   {
     id: "tsunami",
     label: "Supersonic Tsunamis Sighted",
     value: 18,
     unit: "lore hits",
+    basis: "seed",
     provenance: "docs/provenance/hud-counters.md",
   },
   {
@@ -589,6 +593,7 @@ export const hudMetrics: HudMetric[] = [
     label: "Total 2026 Predictions Tracked",
     value: predictions.filter((p) => p.targetYear === TARGET_YEAR).length,
     unit: "bets",
+    basis: "count",
     provenance: "docs/provenance/hud-counters.md",
   },
 ];
