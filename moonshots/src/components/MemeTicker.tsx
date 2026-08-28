@@ -10,14 +10,11 @@ interface Props {
 const ICONS = [Orbit, Waves, Activity] as const;
 
 function useCountUp(target: number, durationMs = 1100) {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setValue(target);
-      return;
-    }
+    if (reduce) return;
 
     let frame = 0;
     const start = performance.now();
@@ -54,8 +51,11 @@ function MetricCell({
         </p>
         <Icon className="h-3.5 w-3.5 shrink-0 text-neon/80" aria-hidden />
       </div>
-      <p className="font-display text-3xl font-semibold tabular-nums text-ink sm:text-4xl">
-        {n}
+      <p
+        className="font-display text-3xl font-semibold tabular-nums text-ink sm:text-4xl"
+        aria-label={`${metric.label}: ${metric.value}`}
+      >
+        <span aria-hidden="true">{n}</span>
       </p>
       <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-cyber">
         {metric.unit} · seed
